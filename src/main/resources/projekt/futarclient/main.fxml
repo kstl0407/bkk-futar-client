@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.*?>
+
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="projekt.futarclient.controller.MainController"
+      spacing="10">
+
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Favorites  -->
+    <TitledPane text="Kedvencek" expanded="false">
+        <VBox spacing="10">
+            <HBox spacing="10">
+                <Label text="Kedvenc megállók:" minWidth="100"/>
+                <ComboBox fx:id="favoriteStopsComboBox" prefWidth="250" promptText="Válassz egy kedvenc megállót"/>
+                <Button text="Betöltés" onAction="#loadFavoriteStop"/>
+            </HBox>
+            <HBox spacing="10">
+                <Label text="Kedvenc útvonalak:" minWidth="100"/>
+                <ComboBox fx:id="favoriteRoutesComboBox" prefWidth="250" promptText="Válassz egy kedvenc útvonalat"/>
+                <Button text="Betöltés" onAction="#loadFavoriteRoute"/>
+            </HBox>
+        </VBox>
+    </TitledPane>
+
+    <!-- Két oszlop: Honnan és Hova -->
+    <HBox spacing="20">
+        <!-- Honnan panel -->
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Honnan:"/>
+            <HBox spacing="5">
+                <TextField fx:id="fromSearchField" promptText="Megálló neve..." HBox.hgrow="ALWAYS"/>
+                <Button text="Keresés" onAction="#searchFrom"/>
+            </HBox>
+            <Label text="Találatok:"/>
+            <ListView fx:id="fromStopsListView" prefHeight="150"/>
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Label text="Járatok:"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ToggleButton fx:id="fromFavoriteToggle" text="★" onAction="#toggleFromFavorite"/>
+            </HBox>
+            <ListView fx:id="fromArrivalsList" prefHeight="100"/>
+        </VBox>
+
+        <!-- Hova panel -->
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Hova:"/>
+            <HBox spacing="5">
+                <TextField fx:id="toSearchField" promptText="Megálló neve..." HBox.hgrow="ALWAYS"/>
+                <Button text="Keresés" onAction="#searchTo"/>
+            </HBox>
+            <Label text="Találatok:"/>
+            <ListView fx:id="toStopsListView" prefHeight="150"/>
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Label text="Járatok:"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ToggleButton fx:id="toFavoriteToggle" text="★" onAction="#toggleToFavorite"/>
+            </HBox>
+            <ListView fx:id="toArrivalsList" prefHeight="100"/>
+        </VBox>
+    </HBox>
+
+    <!-- Időpont beállítások -->
+    <VBox spacing="5">
+        <Label text="Utazás időpontja:"/>
+        <HBox spacing="10">
+            <RadioButton fx:id="departureTimeRadio" text="Indulás" selected="true">
+                <toggleGroup>
+                    <ToggleGroup fx:id="timeTypeToggle"/>
+                </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="arrivalTimeRadio" text="Érkezés" toggleGroup="$timeTypeToggle"/>
+            <Separator orientation="VERTICAL"/>
+            <Label text="Dátum:"/>
+            <DatePicker fx:id="travelDatePicker"/>
+            <Separator orientation="VERTICAL"/>
+            <Label text="Idő:"/>
+            <HBox spacing="2">
+                <ComboBox fx:id="hourComboBox" prefWidth="70"/>
+                <Label text=":"/>
+                <ComboBox fx:id="minuteComboBox" prefWidth="70"/>
+            </HBox>
+            <CheckBox fx:id="useCurrentTimeCheckbox" text="Most" selected="true"/>
+        </HBox>
+    </VBox>
+
+    <!-- Útvonaltervezés -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Útvonal tervezés" onAction="#planRoute"/>
+        <TextField fx:id="planResultField"
+                   promptText="Pl.: 9 → M2 → 49"
+                   editable="false"
+                   HBox.hgrow="ALWAYS"/>
+        <Button text="Mentés" fx:id="saveRouteButton" onAction="#saveRoute" disable="true"/>
+
+        <ToggleButton fx:id="routeFavoriteToggle" text="★" onAction="#toggleRouteFavorite"/>
+    </HBox>
+</VBox>

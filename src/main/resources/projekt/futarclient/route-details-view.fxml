@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="projekt.futarclient.controller.RouteController"
+      prefWidth="700" prefHeight="500"
+      spacing="10">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <!-- Fejléc -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label fx:id="routeNameLabel" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <Label text="→" style="-fx-font-size: 24px;"/>
+        <Label fx:id="routeDestinationLabel" style="-fx-font-size: 20px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label text="Utolsó frissítés:"/>
+        <Label fx:id="lastUpdateLabel" text="--:--:--"/>
+        <Button text="Frissítés" onAction="#onRefresh"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Route type -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Típus:"/>
+        <Label fx:id="routeTypeLabel" text="--"/>
+
+        <Label fx:id="routeNumberLabel" text="--"/>
+        <Separator orientation="VERTICAL"/>
+        <Label text="Útvonal:"/>
+        <Label fx:id="routePathLabel" text="--"/>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Menetrend -->
+    <Label text="Megállók és menetrend:" style="-fx-font-weight: bold;"/>
+
+    <TableView fx:id="stopsTableView" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="stopNameColumn" text="Megálló neve" prefWidth="250"/>
+            <TableColumn fx:id="arrivalTimeColumn" text="Érkezés" prefWidth="110"/>
+            <TableColumn fx:id="departureTimeColumn" text="Indulás" prefWidth="110"/>
+            <TableColumn fx:id="timeLeftColumn" text="Hátralévő idő" prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <!-- Status bar and buttons -->
+    <HBox spacing="10" alignment="BOTTOM_RIGHT">
+        <Label fx:id="statusLabel" text="Kész" HBox.hgrow="ALWAYS"/>
+        <Button fx:id="closeButton" text="Bezárás" onAction="#onClose"/>
+    </HBox>
+</VBox>

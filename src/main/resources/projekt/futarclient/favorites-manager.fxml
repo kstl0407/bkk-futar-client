@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="projekt.futarclient.controller.FavoritesController"
+      spacing="10" padding="10">
+
+    <HBox spacing="10" VBox.vgrow="ALWAYS">
+        <!-- Stops table -->
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Kedvenc megállók" style="-fx-font-weight: bold"/>
+            <TableView fx:id="stopsTableView" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="stopNameColumn" text="Megálló neve" prefWidth="150"/>
+                    <TableColumn fx:id="stopIdColumn" text="Azonosító" prefWidth="100"/>
+                    <TableColumn fx:id="stopAddedColumn" text="Hozzáadás dátuma" prefWidth="120"/>
+                </columns>
+            </TableView>
+            <HBox spacing="5">
+                <Button text="Betöltés (Honnan)" onAction="#onLoadStopFrom"/>
+                <Button text="Betöltés (Hova)" onAction="#onLoadStopTo"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Törlés" onAction="#onRemoveStop"/>
+            </HBox>
+        </VBox>
+
+        <!-- Routes table -->
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Kedvenc útvonalak" style="-fx-font-weight: bold"/>
+            <TableView fx:id="routesTableView" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="routeNameColumn" text="Útvonal neve" prefWidth="150"/>
+                    <TableColumn fx:id="routeFromColumn" text="Honnan" prefWidth="120"/>
+                    <TableColumn fx:id="routeToColumn" text="Hova" prefWidth="120"/>
+                    <TableColumn fx:id="routeAddedColumn" text="Hozzáadás dátuma" prefWidth="120"/>
+                </columns>
+            </TableView>
+            <HBox spacing="5">
+                <Button text="Betöltés" onAction="#onLoadRoute"/>
+                <Button text="Átnevezés" onAction="#onRenameRoute"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Törlés" onAction="#onRemoveRoute"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Bezárás" onAction="#onClose" prefWidth="80"/>
+    </HBox>
+</VBox>
